@@ -1,25 +1,29 @@
-from pydantic import BaseModel
-from typing import List, Dict
+from typing import Annotated
+
+from pydantic import BaseModel, Field, StringConstraints
+
+Word = Annotated[str, StringConstraints(min_length=1, max_length=160, strip_whitespace=True)]
+Context = Annotated[str, StringConstraints(max_length=4000)]
 
 
 class WordListRequest(BaseModel):
-    unknown_words: List[str]
-    known_words: List[str]
-    count: int
-    context_sentences: List[str]
+    unknown_words: list[Word] = Field(min_length=1, max_length=180)
+    known_words: list[Word] = Field(max_length=3000)
+    count: int = Field(ge=5, le=20)
+    context_sentences: list[Context] = Field(max_length=180)
 
 
 class RegenerationPatchRequest(BaseModel):
-    csv_text: str
-    marked_words: List[str]
-    known_words: List[str]
-    count: int
-    context_sentences: List[str]
+    csv_text: str = Field(max_length=2_000_000)
+    marked_words: list[Word] = Field(min_length=1, max_length=180)
+    known_words: list[Word] = Field(max_length=3000)
+    count: int = Field(ge=5, le=20)
+    context_sentences: list[Context] = Field(max_length=180)
 
 
 class GeniusRequest(BaseModel):
-    query: str
+    query: str = Field(min_length=3, max_length=250)
 
 
 class WordListGet(BaseModel):
-    wordlist: List[str]
+    wordlist: list[Word]

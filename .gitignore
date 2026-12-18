@@ -32,3 +32,9 @@ api/__pycache__/
 .env
 .venv
 api/anki_deck.db
+.pytest_cache/
+test-results/
+playwright-report/
+.env.*
+!.env.example
+.static-check/

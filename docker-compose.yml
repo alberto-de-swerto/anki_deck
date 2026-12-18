@@ -1,26 +1,11 @@
 services:
-  backend:
+  studio:
     build:
-      context: ./api
+      context: .
+      args:
+        INSTALL_AI: ${INSTALL_AI:-0}
     ports:
-      - "8000:8000"
-    volumes:
-      - ./api:/app
+      - "127.0.0.1:8000:8000"
     environment:
-      - OPENAI_API_KEY=${OPENAI_API_KEY}
-      - GENIUS_ACCESS_TOKEN=${GENIUS_ACCESS_TOKEN}
-      - HTTP_PROXY=http://user235092:ws16r4@176.101.58.200:2095
-      - HTTPS_PROXY=http://user235092:ws16r4@176.101.58.200:2095
-      - http_proxy=http://user235092:ws16r4@176.101.58.200:2095
-      - https_proxy=http://user235092:ws16r4@176.101.58.200:2095
-
-  frontend:
-    build:
-      context: ./test_stuff
-    ports:
-      - "5173:5173"
-    volumes:
-      - ./test_stuff:/app
-      - /app/node_modules
-    command: ['npm', 'run', 'dev']
-
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      GENIUS_ACCESS_TOKEN: ${GENIUS_ACCESS_TOKEN:-}

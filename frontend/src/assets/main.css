@@ -1,0 +1,32 @@
+@import './base.css';
+
+.legacy #app {
+  margin: 0 auto;
+  padding: 1.5rem;
+  font-weight: normal;
+  width: 100vw;
+  height: 100%;
+  box-sizing: border-box;
+}
+
+.legacy a,
+.legacy .green {
+  text-decoration: none;
+  color: hsla(160, 100%, 37%, 1);
+  transition: 0.4s;
+  padding: 3px;
+}
+
+@media (hover: hover) {
+  button {
+    cursor: pointer;
+  }
+}
+
+@media (min-width: 1024px) {
+  body.legacy {
+    display: flex;
+    place-items: center;
+  }
+
+}
